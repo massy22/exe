@@ -1,0 +1,21 @@
+{
+  "name": "chipcom-exe",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "chipcom.org/exe",
+      "zone_name": "chipcom.org"
+    },
+    {
+      "pattern": "chipcom.org/exe/*",
+      "zone_name": "chipcom.org"
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "base_path": "/exe",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

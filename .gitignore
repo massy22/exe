@@ -13,3 +13,7 @@ hugo.linux
 
 # Temporary lock file while building
 /.hugo_build.lock
+
+# Cloudflare Wrangler / Node
+/.wrangler/
+/node_modules/
