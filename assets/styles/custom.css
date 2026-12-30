@@ -1,0 +1,550 @@
+/* ロックマンエグゼシリーズ 攻略まとめサイト
+   シンプル・読みやすさ重視スタイル（ライト左サイドバー＋シアンティールアクセント1色＋無彩色ベース） */
+
+:root {
+  --layout-max-width: 80rem;
+  --menu-width: 15.5rem;
+  --toc-width: 15.5rem;
+
+  --sf-text: #1e293b;
+  --sf-text-strong: #0f172a;
+  --sf-text-muted: #64748b;
+  --sf-text-subtle: #475569;
+  --sf-bg: #ffffff;
+  --sf-surface: #f8fafc;
+  --sf-sidebar-bg: #f8fafc;
+  --sf-border: #e2e8f0;
+  --sf-border-strong: #cbd5e1;
+  --sf-accent: #0e7490;
+  --sf-accent-hover: #155e75;
+  --sf-accent-tint: rgba(14, 116, 144, 0.08);
+  --sf-accent-underline: rgba(14, 116, 144, 0.35);
+  --sf-visited: #5b21b6;
+
+  --body-font-color: var(--sf-text);
+  --color-link: var(--sf-accent);
+  --color-visited-link: var(--sf-visited);
+}
+
+/* シリーズ識別用の最上端極細ライン（3px） */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--sf-accent);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* 日本語タイポグラフィ最適化 */
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--sf-text);
+  background-color: var(--sf-bg);
+  letter-spacing: 0.01em;
+  font-feature-settings: "pkna" 1;
+}
+
+/* PC 3カラム構造の視覚的な整理 */
+@media screen and (min-width: 56.01rem) {
+  .book-menu .book-menu-content {
+    border-right: 1px solid var(--sf-border);
+    padding-right: 1.15rem;
+    box-shadow: -15rem 0 0 0 var(--sf-sidebar-bg), -30rem 0 0 0 var(--sf-sidebar-bg), -45rem 0 0 0 var(--sf-sidebar-bg), -60rem 0 0 0 var(--sf-sidebar-bg);
+  }
+
+  .book-toc .book-toc-content {
+    border-left: 1px solid var(--sf-border);
+    padding-left: 1.25rem;
+  }
+
+  .book-page {
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+  }
+}
+
+/* 左サイドバー：ライトトーン（個別攻略サイトと統一感ある読みやすい配色） */
+.book-menu .book-menu-content {
+  background-color: var(--sf-sidebar-bg);
+  color: var(--sf-text);
+}
+
+.book-menu .book-brand {
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--sf-border);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sf-text-strong);
+  font-feature-settings: "palt" 1;
+}
+
+.book-menu .book-brand a,
+.book-menu .book-brand a[href] {
+  color: var(--sf-text-strong);
+}
+
+.book-menu .book-brand a:hover {
+  opacity: 0.8;
+}
+
+.book-menu .book-brand::after {
+  content: "ロックマンエグゼ 攻略";
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--sf-accent);
+}
+
+.book-search {
+  margin: 0 0 1rem;
+}
+
+.book-search input {
+  font-size: 0.85rem;
+  padding: 0.48rem 0.65rem;
+  background: #ffffff;
+  border: 1px solid var(--sf-border-strong);
+  border-radius: 6px;
+  color: var(--sf-text-strong);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.book-search input::placeholder {
+  color: var(--sf-text-muted);
+}
+
+.book-search input:focus {
+  outline: none;
+  border-color: var(--sf-accent);
+  box-shadow: 0 0 0 2px var(--sf-accent-tint);
+}
+
+.book-search .book-search-spinner {
+  border-top-color: var(--sf-accent);
+}
+
+#book-search-results:empty {
+  display: none;
+}
+
+#book-search-results {
+  margin: 0.45rem 0 0.85rem;
+  padding: 0.25rem 0;
+  background-color: #ffffff;
+  border: 1px solid var(--sf-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+#book-search-results::before {
+  content: "検索結果";
+  display: block;
+  padding: 0.25rem 0.7rem 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sf-text-muted);
+  border-bottom: 1px solid var(--sf-border);
+}
+
+#book-search-results li {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+#book-search-results li:last-child {
+  border-bottom: none;
+}
+
+#book-search-results li a {
+  display: block;
+  margin-top: 0;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sf-text-strong);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#book-search-results li a:hover {
+  opacity: 1;
+  background-color: var(--sf-surface);
+  color: var(--sf-accent);
+}
+
+#book-search-results li small {
+  display: block;
+  padding: 0 0.7rem 0.4rem;
+  font-size: 0.72rem;
+  color: var(--sf-text-muted);
+  opacity: 1;
+}
+
+#book-search-results li small:empty {
+  display: none;
+}
+
+#book-search-results mark {
+  background: var(--sf-accent-tint);
+  color: var(--sf-accent);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.book-menu nav > ul::before {
+  content: "ページ一覧";
+  display: block;
+  margin: 0.25rem 0 0.4rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--sf-text-muted);
+}
+
+.book-menu nav > ul > li {
+  margin-bottom: 0.12rem;
+}
+
+.book-menu nav > ul li label {
+  align-items: center;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.book-menu nav > ul li label:hover {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+.book-menu nav > ul li label > a {
+  flex: 1 1 auto;
+}
+
+.book-menu nav > ul li label > a:hover {
+  background-color: transparent;
+}
+
+.book-menu nav > ul li label > .book-icon:last-child {
+  color: var(--sf-text-muted);
+  margin-right: 0.45rem;
+  flex-shrink: 0;
+}
+
+.book-menu nav > ul li a {
+  padding: 0.42rem 0.6rem;
+  border-radius: 6px;
+  color: var(--sf-text);
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.book-menu nav > ul li a:hover {
+  opacity: 1;
+  background-color: rgba(15, 23, 42, 0.05);
+  color: var(--sf-text-strong);
+}
+
+.book-menu nav > ul li a.active {
+  color: var(--sf-accent);
+  background-color: var(--sf-accent-tint);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--sf-accent);
+}
+
+.book-menu nav > ul ul {
+  padding-inline-start: 0.75rem;
+  margin: 0.1rem 0 0.35rem 0.55rem;
+  border-left: 1px solid var(--sf-border);
+}
+
+.book-menu nav > ul ul li {
+  margin-bottom: 0.08rem;
+}
+
+.book-menu nav > ul ul li a {
+  font-size: 0.82rem;
+  font-weight: 400;
+  padding: 0.32rem 0.55rem;
+  color: var(--sf-text-subtle);
+}
+
+/* 右サイドバー（目次） */
+.book-toc nav#TableOfContents::before {
+  content: "目次";
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sf-text-muted);
+}
+
+.book-toc nav a {
+  padding: 0.28rem 0;
+  line-height: 1.45;
+  color: var(--sf-text-subtle);
+}
+
+.book-toc nav a:hover {
+  opacity: 1;
+  color: var(--sf-accent);
+}
+
+.book-toc nav ul ul {
+  padding-inline-start: 0.9rem;
+  border-left: 1px solid var(--sf-border);
+  margin-left: 0.15rem;
+}
+
+/* パンくずリスト */
+.book-breadcrumbs {
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--sf-text-muted);
+}
+
+.book-breadcrumbs a {
+  color: var(--sf-text-subtle);
+  text-decoration: none;
+}
+
+.book-breadcrumbs a:hover {
+  color: var(--sf-accent);
+  text-decoration: underline;
+}
+
+.book-breadcrumbs [aria-current="page"] {
+  color: var(--sf-text-strong);
+  font-weight: 600;
+}
+
+/* 本文タイポグラフィ */
+.markdown {
+  line-height: 1.8;
+  font-size: 0.97rem;
+  color: var(--sf-text);
+}
+
+.markdown p {
+  margin: 0.85em 0;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 0.75em 0 1em;
+  padding-inline-start: 1.5rem;
+}
+
+.markdown li {
+  margin: 0.35em 0;
+  line-height: 1.75;
+}
+
+.markdown li > ul,
+.markdown li > ol {
+  margin: 0.25em 0 0.4em;
+}
+
+.markdown strong {
+  font-weight: 700;
+  color: var(--sf-text-strong);
+}
+
+/* 見出し：背景帯・多色使いを排し、余白と細線で階層を表現 */
+.markdown h1,
+.book-page-title {
+  margin: 0 0 1.35rem;
+  padding: 0 0 0.65rem;
+  border: none;
+  border-bottom: 2px solid var(--sf-text-strong);
+  border-radius: 0;
+  background: none;
+  font-size: 1.62rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sf-text-strong);
+  letter-spacing: -0.01em;
+  font-feature-settings: "palt" 1;
+  word-break: break-word;
+}
+
+.markdown h1 a.anchor {
+  display: none;
+}
+
+.book-page-title-header {
+  margin-bottom: 0.25rem;
+}
+
+.markdown h2 {
+  margin-top: 2.6rem;
+  margin-bottom: 0.95rem;
+  padding: 0 0 0.4rem;
+  border: none;
+  border-bottom: 1px solid var(--sf-border-strong);
+  border-radius: 0;
+  background: none;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sf-text-strong);
+  font-feature-settings: "palt" 1;
+  word-break: break-word;
+}
+
+.markdown h3 {
+  margin-top: 1.9rem;
+  margin-bottom: 0.6rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--sf-text-strong);
+  font-feature-settings: "palt" 1;
+  word-break: break-word;
+}
+
+.markdown h4 {
+  margin-top: 1.35rem;
+  margin-bottom: 0.45rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--sf-text-subtle);
+}
+
+.markdown h5,
+.markdown h6 {
+  margin-top: 1.1rem;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--sf-text-subtle);
+}
+
+.markdown h1 a.anchor,
+.markdown h2 a.anchor,
+.markdown h3 a.anchor,
+.markdown h4 a.anchor,
+.markdown h5 a.anchor,
+.markdown h6 a.anchor {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+/* リンク */
+.markdown a {
+  color: var(--sf-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--sf-accent-underline);
+  text-underline-offset: 3px;
+  transition: color 0.12s ease, text-decoration-color 0.12s ease;
+}
+
+.markdown a:hover {
+  color: var(--sf-accent-hover);
+  text-decoration-color: var(--sf-accent-hover);
+}
+
+.markdown a:visited {
+  color: var(--sf-visited);
+  text-decoration-color: rgba(91, 33, 182, 0.3);
+}
+
+/* テーブル */
+.markdown table {
+  width: 100%;
+  margin: 1.1rem 0 1.4rem;
+  font-size: 0.91rem;
+  line-height: 1.6;
+}
+
+.markdown table tr th {
+  background-color: var(--sf-surface);
+  color: var(--sf-text-strong);
+  font-weight: 600;
+  border-color: var(--sf-border);
+  padding: 0.6rem 0.85rem;
+}
+
+.markdown table tr td {
+  border-color: var(--sf-border);
+  padding: 0.6rem 0.85rem;
+}
+
+.markdown table tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+/* 水平線・引用 */
+.markdown hr {
+  margin: 2rem 0;
+  background-color: var(--sf-border);
+}
+
+.markdown blockquote.book-hint {
+  margin: 1.5rem 0;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  border-radius: 4px;
+}
+
+/* 広告ユニット（既存配置を維持しつつ余白を整理） */
+.book-menu ins.adsbygoogle,
+.book-toc ins.adsbygoogle {
+  margin-top: 1.25rem;
+}
+
+.book-page ins.adsbygoogle {
+  margin: 1.75rem 0 0.5rem;
+}
+
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
+@media screen and (max-width: 56rem) {
+  .book-menu ins.adsbygoogle,
+  .book-toc ins.adsbygoogle {
+    display: none !important;
+  }
+}
+
+/* モバイル・タブレット調整 */
+@media (max-width: 640px) {
+  .markdown h1,
+  .book-page-title {
+    font-size: 1.4rem;
+  }
+
+  .markdown h2 {
+    font-size: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .markdown h3 {
+    font-size: 1.04rem;
+  }
+}
